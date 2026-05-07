@@ -44,45 +44,50 @@ O **FinanceAPI** é uma API REST completa para gerenciamento de finanças pessoa
 ## 🛠 Tecnologias
 
 ### Core
-| Tecnologia | Versão | Uso |
-|---|---|---|
-| Node.js | 20.x | Runtime |
-| Express.js | 5.x | Framework HTTP |
-| PostgreSQL | 16.x | Banco de dados relacional |
-| Prisma | 5.x | ORM e migrations |
+
+| Tecnologia | Versão | Uso                       |
+| ---------- | ------ | ------------------------- |
+| Node.js    | 20.x   | Runtime                   |
+| Express.js | 5.x    | Framework HTTP            |
+| PostgreSQL | 16.x   | Banco de dados relacional |
+| Prisma     | 5.x    | ORM e migrations          |
 
 ### Segurança e Autenticação
-| Tecnologia | Uso |
-|---|---|
-| `jsonwebtoken` | Geração e validação de JWT |
-| `bcrypt` | Hash de senhas |
-| `helmet` | Headers de segurança HTTP |
-| `express-rate-limit` | Rate limiting por IP |
-| `cors` | Controle de origens permitidas |
+
+| Tecnologia           | Uso                            |
+| -------------------- | ------------------------------ |
+| `jsonwebtoken`       | Geração e validação de JWT     |
+| `bcrypt`             | Hash de senhas                 |
+| `helmet`             | Headers de segurança HTTP      |
+| `express-rate-limit` | Rate limiting por IP           |
+| `cors`               | Controle de origens permitidas |
 
 ### Validação e Qualidade
-| Tecnologia | Uso |
-|---|---|
-| `zod` | Validação de schemas de entrada |
-| `winston` | Logs estruturados |
-| `jest` | Testes unitários e de integração |
-| `supertest` | Testes de rotas HTTP |
+
+| Tecnologia  | Uso                              |
+| ----------- | -------------------------------- |
+| `zod`       | Validação de schemas de entrada  |
+| `winston`   | Logs estruturados                |
+| `jest`      | Testes unitários e de integração |
+| `supertest` | Testes de rotas HTTP             |
 
 ### Infraestrutura e Performance
-| Tecnologia | Uso |
-|---|---|
-| Redis | Cache de respostas |
-| BullMQ | Filas de processamento assíncrono |
-| `node-cron` | Jobs agendados |
-| `multer` | Upload de arquivos |
-| `compression` | Compressão de respostas HTTP |
-| Docker | Containerização |
+
+| Tecnologia    | Uso                               |
+| ------------- | --------------------------------- |
+| Redis         | Cache de respostas                |
+| BullMQ        | Filas de processamento assíncrono |
+| `node-cron`   | Jobs agendados                    |
+| `multer`      | Upload de arquivos                |
+| `compression` | Compressão de respostas HTTP      |
+| Docker        | Containerização                   |
 
 ### Documentação
-| Tecnologia | Uso |
-|---|---|
-| `swagger-ui-express` | Interface interativa da documentação |
-| `swagger-jsdoc` | Geração de spec a partir de anotações |
+
+| Tecnologia           | Uso                                   |
+| -------------------- | ------------------------------------- |
+| `swagger-ui-express` | Interface interativa da documentação  |
+| `swagger-jsdoc`      | Geração de spec a partir de anotações |
 
 ---
 
@@ -125,6 +130,7 @@ Requisição HTTP
 ```
 
 **Regras da arquitetura:**
+
 - O controller nunca acessa o banco diretamente
 - O repository nunca conhece o Express (`req`, `res`)
 - O service nunca depende do protocolo HTTP
@@ -290,89 +296,89 @@ financeapi/
 
 ### Autenticação — `/auth`
 
-| Método | Rota | Descrição | Auth |
-|--------|------|-----------|------|
-| POST | `/auth/register` | Cadastrar novo usuário | ❌ |
-| POST | `/auth/login` | Realizar login | ❌ |
-| POST | `/auth/refresh` | Renovar access token | ❌ |
-| POST | `/auth/logout` | Encerrar sessão | ✅ |
-| GET | `/auth/me` | Dados do usuário logado | ✅ |
-| PUT | `/auth/me` | Atualizar perfil | ✅ |
-| PUT | `/auth/me/password` | Alterar senha | ✅ |
+| Método | Rota                | Descrição               | Auth |
+| ------ | ------------------- | ----------------------- | ---- |
+| POST   | `/auth/register`    | Cadastrar novo usuário  | ❌   |
+| POST   | `/auth/login`       | Realizar login          | ❌   |
+| POST   | `/auth/refresh`     | Renovar access token    | ❌   |
+| POST   | `/auth/logout`      | Encerrar sessão         | ✅   |
+| GET    | `/auth/me`          | Dados do usuário logado | ✅   |
+| PUT    | `/auth/me`          | Atualizar perfil        | ✅   |
+| PUT    | `/auth/me/password` | Alterar senha           | ✅   |
 
 ### Contas — `/accounts`
 
-| Método | Rota | Descrição | Auth |
-|--------|------|-----------|------|
-| GET | `/accounts` | Listar contas com saldo | ✅ |
-| GET | `/accounts/:id` | Buscar uma conta | ✅ |
-| POST | `/accounts` | Criar conta | ✅ |
-| PUT | `/accounts/:id` | Editar conta | ✅ |
-| DELETE | `/accounts/:id` | Deletar conta | ✅ |
+| Método | Rota            | Descrição               | Auth |
+| ------ | --------------- | ----------------------- | ---- |
+| GET    | `/accounts`     | Listar contas com saldo | ✅   |
+| GET    | `/accounts/:id` | Buscar uma conta        | ✅   |
+| POST   | `/accounts`     | Criar conta             | ✅   |
+| PUT    | `/accounts/:id` | Editar conta            | ✅   |
+| DELETE | `/accounts/:id` | Deletar conta           | ✅   |
 
 ### Categorias — `/categories`
 
-| Método | Rota | Descrição | Auth |
-|--------|------|-----------|------|
-| GET | `/categories` | Listar categorias | ✅ |
-| GET | `/categories/:id` | Buscar uma categoria | ✅ |
-| POST | `/categories` | Criar categoria | ✅ |
-| PUT | `/categories/:id` | Editar categoria | ✅ |
-| DELETE | `/categories/:id` | Deletar categoria | ✅ |
+| Método | Rota              | Descrição            | Auth |
+| ------ | ----------------- | -------------------- | ---- |
+| GET    | `/categories`     | Listar categorias    | ✅   |
+| GET    | `/categories/:id` | Buscar uma categoria | ✅   |
+| POST   | `/categories`     | Criar categoria      | ✅   |
+| PUT    | `/categories/:id` | Editar categoria     | ✅   |
+| DELETE | `/categories/:id` | Deletar categoria    | ✅   |
 
 ### Transações — `/transactions`
 
-| Método | Rota | Descrição | Auth |
-|--------|------|-----------|------|
-| GET | `/transactions` | Listar com filtros e paginação | ✅ |
-| GET | `/transactions/:id` | Buscar uma transação | ✅ |
-| POST | `/transactions` | Criar transação | ✅ |
-| PUT | `/transactions/:id` | Editar transação | ✅ |
-| DELETE | `/transactions/:id` | Deletar transação | ✅ |
-| POST | `/transactions/:id/attachment` | Upload de comprovante | ✅ |
+| Método | Rota                           | Descrição                      | Auth |
+| ------ | ------------------------------ | ------------------------------ | ---- |
+| GET    | `/transactions`                | Listar com filtros e paginação | ✅   |
+| GET    | `/transactions/:id`            | Buscar uma transação           | ✅   |
+| POST   | `/transactions`                | Criar transação                | ✅   |
+| PUT    | `/transactions/:id`            | Editar transação               | ✅   |
+| DELETE | `/transactions/:id`            | Deletar transação              | ✅   |
+| POST   | `/transactions/:id/attachment` | Upload de comprovante          | ✅   |
 
 **Query params disponíveis em `GET /transactions`:**
 
-| Param | Tipo | Exemplo |
-|-------|------|---------|
-| `type` | string | `income` ou `expense` |
-| `account_id` | UUID | `?account_id=abc-123` |
-| `category_id` | UUID | `?category_id=abc-123` |
-| `start_date` | date | `?start_date=2024-01-01` |
-| `end_date` | date | `?end_date=2024-01-31` |
-| `search` | string | `?search=mercado` |
-| `sort_by` | string | `?sort_by=date` |
-| `order` | string | `?order=desc` |
-| `page` | number | `?page=1` |
-| `limit` | number | `?limit=20` |
+| Param         | Tipo   | Exemplo                  |
+| ------------- | ------ | ------------------------ |
+| `type`        | string | `income` ou `expense`    |
+| `account_id`  | UUID   | `?account_id=abc-123`    |
+| `category_id` | UUID   | `?category_id=abc-123`   |
+| `start_date`  | date   | `?start_date=2024-01-01` |
+| `end_date`    | date   | `?end_date=2024-01-31`   |
+| `search`      | string | `?search=mercado`        |
+| `sort_by`     | string | `?sort_by=date`          |
+| `order`       | string | `?order=desc`            |
+| `page`        | number | `?page=1`                |
+| `limit`       | number | `?limit=20`              |
 
 ### Metas — `/goals`
 
-| Método | Rota | Descrição | Auth |
-|--------|------|-----------|------|
-| GET | `/goals` | Listar metas com progresso | ✅ |
-| GET | `/goals/:id` | Buscar uma meta | ✅ |
-| POST | `/goals` | Criar meta | ✅ |
-| PUT | `/goals/:id` | Editar meta | ✅ |
-| DELETE | `/goals/:id` | Deletar meta | ✅ |
-| POST | `/goals/:id/deposit` | Depositar valor na meta | ✅ |
+| Método | Rota                 | Descrição                  | Auth |
+| ------ | -------------------- | -------------------------- | ---- |
+| GET    | `/goals`             | Listar metas com progresso | ✅   |
+| GET    | `/goals/:id`         | Buscar uma meta            | ✅   |
+| POST   | `/goals`             | Criar meta                 | ✅   |
+| PUT    | `/goals/:id`         | Editar meta                | ✅   |
+| DELETE | `/goals/:id`         | Deletar meta               | ✅   |
+| POST   | `/goals/:id/deposit` | Depositar valor na meta    | ✅   |
 
 ### Relatórios e Sumário — `/reports` e `/summary`
 
-| Método | Rota | Descrição | Auth |
-|--------|------|-----------|------|
-| GET | `/summary` | Sumário financeiro do período | ✅ |
-| GET | `/reports/monthly` | Receitas x despesas mensais | ✅ |
-| GET | `/reports/by-category` | Gastos por categoria | ✅ |
-| GET | `/reports/cash-flow` | Fluxo de caixa diário | ✅ |
-| GET | `/reports/export` | Exportar transações em CSV | ✅ |
+| Método | Rota                   | Descrição                     | Auth |
+| ------ | ---------------------- | ----------------------------- | ---- |
+| GET    | `/summary`             | Sumário financeiro do período | ✅   |
+| GET    | `/reports/monthly`     | Receitas x despesas mensais   | ✅   |
+| GET    | `/reports/by-category` | Gastos por categoria          | ✅   |
+| GET    | `/reports/cash-flow`   | Fluxo de caixa diário         | ✅   |
+| GET    | `/reports/export`      | Exportar transações em CSV    | ✅   |
 
 ### Utilitários
 
-| Método | Rota | Descrição | Auth |
-|--------|------|-----------|------|
-| GET | `/health` | Health check do servidor | ❌ |
-| GET | `/docs` | Documentação Swagger | ❌ |
+| Método | Rota      | Descrição                | Auth |
+| ------ | --------- | ------------------------ | ---- |
+| GET    | `/health` | Health check do servidor | ❌   |
+| GET    | `/docs`   | Documentação Swagger     | ❌   |
 
 ---
 
@@ -381,11 +387,12 @@ financeapi/
 Todas as respostas seguem o mesmo formato:
 
 **Sucesso:**
+
 ```json
 {
   "success": true,
   "message": "Transação criada com sucesso",
-  "data": { },
+  "data": {},
   "meta": {
     "page": 1,
     "limit": 20,
@@ -398,6 +405,7 @@ Todas as respostas seguem o mesmo formato:
 ```
 
 **Erro:**
+
 ```json
 {
   "success": false,
@@ -549,17 +557,20 @@ npm run studio
 ## 🗺 Roadmap
 
 ### ✅ Fase 1 — Fundação
+
 - [x] Estrutura de pastas e configuração inicial
 - [x] Servidor Express com middlewares globais
 - [x] Variáveis de ambiente e configurações
 - [x] Padronização com ESLint e Prettier
 
 ### ✅ Fase 2 — Banco de Dados
+
 - [x] Configuração do PostgreSQL com Prisma
 - [x] Modelagem e criação das entidades
 - [x] Migrations e seeds
 
 ### ✅ Fase 3 — CRUD e Arquitetura
+
 - [x] Arquitetura em camadas (Route → Controller → Service → Repository)
 - [x] CRUD de categorias
 - [x] CRUD de contas
@@ -567,12 +578,14 @@ npm run studio
 - [x] Rota de sumário financeiro
 
 ### ✅ Fase 4 — Autenticação
+
 - [x] Registro e login com JWT
 - [x] Refresh token
 - [x] Middleware de autenticação
 - [x] Rate limiting nas rotas de auth
 
 ### ✅ Fase 5 — Qualidade
+
 - [x] Validação de schemas com Zod
 - [x] Classes de erro customizadas
 - [x] Middleware global de tratamento de erros
@@ -580,6 +593,7 @@ npm run studio
 - [x] Paginação e ordenação
 
 ### 🔄 Fase 6 — Avançado (Em progresso)
+
 - [ ] Transações recorrentes com node-cron
 - [ ] Metas financeiras
 - [ ] Relatórios e exportação CSV
