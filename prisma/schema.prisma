@@ -3,6 +3,8 @@
 
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
+// Configuração de Generator e datasource
+
 generator client {
   provider   = "prisma-client"
   engineType = "client"
@@ -13,8 +15,96 @@ datasource db {
   provider = "postgresql"
 }
 
-model Users{
-  id Int @id @default(autoincrement())
+
+// --Enums--
+
+enum AccountType{
+  checking
+  saving
+  cash
+  investment
+}
+
+enum CategoriesType{
+  income
+  expense
+}
+
+enum TransactionsType{
+  income
+  expense
+  transfer
+}
+
+// Models
+
+model User{
+  id String @id @default(uuid()) @db.Uuid
   email String @unique
   name String
+  password_hash String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  //Relações
+  accounts Account[]
+  categories Category[]
+  transactions Transaction[]
+
+  @@map("users")
+}
+
+model Account{
+id String @id @default(uuid()) @db.Uuid
+name String
+type AccountType
+balance Decimal @db.Decimal(10, 2)
+currency String @default("BRL")
+createdAt DateTime @default(now()) @map("created_at")
+updatedAt DateTime @updatedAt @map("updated_at")
+
+//Relação
+
+userId String @map("user_id") @db.Uuid
+user User @relation(fields: [userId], references: [id])
+
+transactions Transaction[]
+
+@@map("accounts")
+}
+
+model Category{
+  id String @id @default(uuid()) @db.Uuid
+  name String
+  type CategoriesType
+  color String?
+  icon String
+  created_at DateTime @default(now())
+  userId String? @map("user_id") @db.Uuid
+  user User? @relation(fields: [userId], references: [id])
+
+  transaction Transaction[]
+
+  @@map("categories")
+}
+
+model Transaction{
+  id String @id @default(uuid()) @db.Uuid
+  title String
+  amount Decimal @db.Decimal(10,2)
+  type TransactionsType
+  date DateTime
+  notes String?
+  isRecurring Boolean @default(false) @map("is_recurring")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  userId String @map("user_id") @db.Uuid
+  user User @relation(fields: [userId], references: [id])
+
+  accountId String @map("account_id") @db.Uuid
+  account Account @relation(fields: [accountId], references: [id])
+
+  categoryId String @map("category_id") @db.Uuid
+  category Category @relation(fields: [categoryId], references: [id])
 }
